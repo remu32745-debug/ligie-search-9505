@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>LIGIE Search | Simulador académico</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background:#fff;
+    padding: 25px;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0,0,0,.15);
+}
+h1 {
+    text-align:center;
+    color:#8b0000;
+}
+h2 {
+    border-bottom:2px solid #8b0000;
+    padding-bottom:5px;
+}
+label {
+    font-weight:bold;
+}
+input, select {
+    width:100%;
+    padding:8px;
+    margin:5px 0 15px;
+}
+button {
+    background:#8b0000;
+    color:white;
+    padding:12px;
+    border:none;
+    cursor:pointer;
+    width:100%;
+    font-size:16px;
+}
+button:hover {
+    background:#a00000;
+}
+.resultado {
+    background:#f9f9f9;
+    padding:15px;
+    border:1px solid #ccc;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>LIGIE Search</h1>
+<p style="text-align:center;">Simulador académico de clasificación arancelaria y cálculo de impuestos</p>
+
+<h2>Datos de la mercancía</h2>
+
+<label>Producto</label>
+<select id="producto">
+<option value="10">Guirnaldas, farolillos y globos decorativos</option>
+<option value="15">Globos de látex o foil, serpentinas, confeti, gorritos, silbatos, matracas, bolsitas para dulces, banderines y antifaces</option>
+</select>
+
+<label>Unidad de medida</label>
+<select id="unidad">
+<option>Kg</option>
+<option>Pza</option>
+</select>
+
+<label>Cantidad</label>
+<input type="number" id="cantidad" value="1">
+
+<label>Valor unitario (USD)</label>
+<input type="number" id="valor" value="1">
+
+<label>Tipo de cambio</label>
+<input type="number" id="tc" value="17.00">
+
+<button onclick="calcular()">Calcular impuestos</button>
+
+<div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let porcentaje = document.getElementById("producto").value;
+    let cantidad = document.getElementById("cantidad").value;
+    let valor = document.getElementById("valor").value;
+    let tc = document.getElementById("tc").value;
+
+    let valorAduana = cantidad * valor * tc;
+    let igi = valorAduana * (porcentaje / 100);
+    let dta = valorAduana * 0.008;
+    let iva = (valorAduana + igi + dta) * 0.16;
+    let total = valorAduana + igi + dta + iva;
+
+    let fraccion = porcentaje == 10 ? "9505.10.99.00" : "9505.90.99.00";
+
+    document.getElementById("resultado").innerHTML = `
+    <strong>Fracción arancelaria:</strong> ${fraccion}<br>
+    <strong>Valor en aduana:</strong> $${valorAduana.toFixed(2)} MXN<br>
+    <strong>IGI:</strong> $${igi.toFixed(2)} MXN<br>
+    <strong>DTA:</strong> $${dta.toFixed(2)} MXN<br>
+    <strong>IVA:</strong> $${iva.toFixed(2)} MXN<br>
+    <hr>
+    <strong>Total a pagar:</strong> $${total.toFixed(2)} MXN<br><br>
+    <strong>Justificación legal:</strong><br>
+    Clasificación conforme a la partida 95.05 de la LIGIE, artículos para fiestas y celebraciones.
+    `;
+}
+</script>
+</body>
+</html>
